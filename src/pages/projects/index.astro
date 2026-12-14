@@ -1,35 +1,31 @@
 ---
-import ExternalLink from '../../components/ExternalLink.astro'
-import Project from '../../components/Project.astro'
+import ProjectCard from '../../components/ProjectCard.astro'
 import { projects } from '../../data/projects.json'
 import Layout from '../../layouts/Layout.astro'
 import BackLink from '../../components/BackLink.astro'
 ---
 
-<Layout title='projects'>
+<Layout title='Proyectos'>
 	<div class='flex flex-col gap-8'>
-		<header class='flex justify-between w-full'>
-			<h1 class='font-bold text-4xl md:text-5xl leading-tight'>Proyectos</h1>
+		<header class='flex items-center justify-between'>
+			<h1 class='text-4xl font-semibold tracking-tight sm:text-5xl'>Proyectos</h1>
 			<BackLink />
 		</header>
 
-		<div class='grid grid-cols-1 md:grid-cols-3 gap-2 gap-y-2'>
-			{
-				projects.map((project, i) => (
-					<ExternalLink
-						href={project.github_url}
-						class={`   ${i === 3 && 'md:col-span-2'} ${
-							i === 4 && 'md:row-span-2'
-						} bg-none border-none `}
-					>
-						<Project {...project} />
-					</ExternalLink>
-				))
-			}
+		<h2 class='sr-only'>Todos los proyectos</h2>
+		<div class='grid gap-4 sm:grid-cols-2'>
+			{projects.map((project, i) => (
+				<ProjectCard {...project} featured={i === 0} />
+			))}
 		</div>
 
-		<ExternalLink href='https://github.com/danielcgilibert' class='py-4'>
-			View all projects
-		</ExternalLink>
+		<a
+			href='https://github.com/danielcgilibert'
+			target='_blank'
+			rel='noopener noreferrer'
+			class='rounded-xl border-2 border-line-soft bg-surface py-4 text-center font-semibold text-muted transition-colors hover:border-[#333333] hover:text-white'
+		>
+			Ver más en GitHub
+		</a>
 	</div>
 </Layout>

@@ -1,6 +1,6 @@
 ---
 import { cn } from '../utils/cn'
-const { href, class: className = '' } = Astro.props
+const { href, class: className = '', ...rest } = Astro.props
 
 // const pathname = new URL(Astro.request.url).pathname
 // const currentPath = pathname.split('/')[1]
@@ -12,6 +12,7 @@ const { href, class: className = '' } = Astro.props
 		className
 	)}
 	href={href}
+	{...rest}
 >
 	<slot />
 </a>

@@ -9,7 +9,7 @@ interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
 	author: 'Daniel Carmona Gilibert',
-	title: 'Daniel Web',
+	title: 'Daniel Carmona',
 	description: 'Sitio web personal de Daniel Carmona Gilibert',
 	lang: 'es-ES',
 	ogLocale: 'es_ES',

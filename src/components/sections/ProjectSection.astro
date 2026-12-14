@@ -1,20 +1,70 @@
 ---
-import { ArrowUpRight } from 'lucide-preact'
-import Carousel from '../Carousel.astro'
-import Section from '../Section.astro'
+import { ChevronDown } from 'lucide-preact'
+import ProjectInfo from '../ProjectInfo.astro'
+import { projects } from '../../data/projects.json'
+
+const highlighted = projects.slice(0, 6)
 ---
 
-<Section>
-	<div class='flex justify-between'>
-		<span class='font-semibold first-letter:uppercase'>Proyectos</span>
+<section class='flex flex-col gap-4'>
+	<div class='flex items-baseline justify-between'>
+		<h2 class='text-xl font-semibold'>Proyectos</h2>
 		<a
 			href='/projects'
-			class='text-sm text-[#BEBEBE] flex justify-center gap-1 items-center hover:text-white hover:underline group hover:gap-2 transition-all ease-in-out duration-300'
-			>Ver proyectos <ArrowUpRight
-				size={14}
-				class='transition-all ease-in-out duration-300 group-hover:rotate-45'
-			/></a
+			class='text-sm text-muted underline-offset-4 hover:text-white hover:underline'
 		>
+			Ver todos
+		</a>
 	</div>
-	<Carousel />
-</Section>
+	<div class='flex flex-col gap-2'>
+		{highlighted.map(({ id, image, ...info }, i) => (
+			<details
+				name='projects'
+				open={i === 0}
+				class='project group overflow-hidden rounded-xl border-2 border-line-soft bg-surface transition-colors hover:border-[#333333]'
+			>
+				<summary class='flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 text-muted -outline-offset-4 transition-colors group-open:text-white hover:text-white [&::-webkit-details-marker]:hidden'>
+					<h3 class='text-lg font-semibold'>{info.name}</h3>
+					<ChevronDown
+						size={18}
+						class='shrink-0 transition-transform duration-300 group-open:rotate-180'
+					/>
+				</summary>
+				<img
+					src={image}
+					alt={`Captura de ${info.name}`}
+					loading={i === 0 ? 'eager' : 'lazy'}
+					class='aspect-video w-full object-cover'
+					transition:name={`project-${id}`}
+				/>
+				<div class='flex flex-col gap-2 p-5'>
+					<ProjectInfo {...info} />
+				</div>
+			</details>
+		))}
+	</div>
+</section>
+
+<style>
+	/* Smooth open/close where supported; elsewhere it simply toggles */
+	@supports (interpolate-size: allow-keywords) {
+		.project {
+			interpolate-size: allow-keywords;
+		}
+		.project::details-content {
+			block-size: 0;
+			overflow: clip;
+			transition:
+				block-size 300ms cubic-bezier(0.2, 0, 0, 1),
+				content-visibility 300ms allow-discrete;
+		}
+		.project[open]::details-content {
+			block-size: auto;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.project::details-content {
+				transition: none;
+			}
+		}
+	}
+</style>

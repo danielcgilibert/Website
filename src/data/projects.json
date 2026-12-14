@@ -1,70 +1,82 @@
 {
 	"projects": [
 		{
+			"id": "openblog",
 			"name": "OpenBlog",
-			"image": "openblog.webp",
-			"desciption": "asd",
+			"image": "/openblog.webp",
+			"description": "Plantilla de blog de código abierto, centrada en la accesibilidad, el SEO y el rendimiento. Más de 1000 estrellas en GitHub.",
+			"tech": ["Astro", "Tailwind CSS", "MDX"],
 			"github_url": "https://github.com/danielcgilibert/blog-template",
-			"web_url": "asd"
+			"web_url": "https://blog-template-gray.vercel.app"
 		},
 		{
-			"name": "Gallery",
-			"image": "photo.webp",
-			"desciption": "asd",
-			"github_url": "https://github.com/danielcgilibert/minimal-photography",
-			"web_url": "asd"
-		},
-
-		{
-			"name": "devbird",
-			"image": "devbird.webp",
-			"desciption": "asd",
+			"id": "devbird",
+			"name": "DevBird",
+			"image": "/devbird4.webp",
+			"description": "Clon de Twitter full stack, organizado en un monorepo.",
+			"tech": ["Next.js", "Express", "Prisma"],
 			"github_url": "https://github.com/danielcgilibert/DevBird",
-			"web_url": "asd"
+			"web_url": "https://dev-bird-web.vercel.app/"
 		},
 		{
+			"id": "openlink",
 			"name": "OpenLink",
-			"image": "link.webp",
-			"desciption": "asd",
+			"image": "/link.webp",
+			"description": "Todos tus enlaces reunidos en una página minimalista.",
+			"tech": ["Next.js", "React Query", "Docker"],
 			"github_url": "https://github.com/danielcgilibert/OpenLink",
-			"web_url": "https://github.com/danielcgilibert/OpenLink"
+			"web_url": "https://openlinkapp.vercel.app"
 		},
-
 		{
-			"name": "Infojobs",
-			"image": "infojobs.webp",
-			"desciption": "asd",
+			"id": "photography",
+			"name": "Minimal Photography",
+			"image": "/PhotoLow.webp",
+			"description": "Web minimalista para fotógrafos.",
+			"tech": ["Astro", "Tailwind CSS"],
+			"github_url": "https://github.com/danielcgilibert/minimal-photography",
+			"web_url": "https://minimal-photography.vercel.app/"
+		},
+		{
+			"id": "lectura",
+			"name": "Lista de lectura",
+			"image": "/pruebaLow.webp",
+			"description": "Solución a una prueba técnica de la comunidad.",
+			"tech": ["TypeScript"],
+			"github_url": "https://github.com/danielcgilibert/pruebas-tecnicas/tree/main/pruebas/01-reading-list/danielcgilibert"
+		},
+		{
+			"id": "infojobs",
+			"name": "InfoJobs Hackathon",
+			"image": "/infojobs-cv.webp",
+			"description": "Sube tu CV y rellena tus datos de InfoJobs al instante. Proyecto para su hackathon.",
+			"tech": ["TypeScript"],
 			"github_url": "https://github.com/danielcgilibert/infojobs-hackathon",
-			"web_url": "asd"
-		},
-
-		{
-			"name": "PRue",
-			"image": "prueba.webp",
-			"desciption": "asd",
-			"github_url": "https://github.com/danielcgilibert/pruebas-tecnicas/tree/main/pruebas/01-reading-list/danielcgilibert",
-			"web_url": "asd"
+			"web_url": "https://infojobs-hackathon-amber.vercel.app"
 		},
 		{
-			"name": "Webiste",
-			"image": "website.webp",
-			"desciption": "asd",
-			"github_url": "https://github.com/danielcgilibert/Website",
-			"web_url": "asd"
-		},
-		{
+			"id": "filmoteca",
 			"name": "Filmoteca",
-			"image": "filmoteca.webp",
-			"desciption": "asd",
+			"image": "/filmoteca.webp",
+			"description": "Aplicación de películas conectada a varias API.",
+			"tech": ["React", "Redux", "Firebase"],
 			"github_url": "https://github.com/danielcgilibert/Filmoteca",
-			"web_url": "asd"
+			"web_url": "https://filmoteca-994ba.web.app/"
 		},
 		{
-			"name": "JiraClone",
-			"image": "jira.webp",
-			"desciption": "asd",
-			"github_url": "https://github.com/danielcgilibert/Jira-Clone",
-			"web_url": "asd"
+			"id": "jira",
+			"name": "Jira Clone",
+			"image": "/JiraLow.webp",
+			"description": "Tablero de tareas inspirado en Jira.",
+			"tech": ["Next.js", "Material UI", "Docker"],
+			"github_url": "https://github.com/danielcgilibert/Jira-Clone"
+		},
+		{
+			"id": "website",
+			"name": "Esta web",
+			"image": "/Website2.webp",
+			"description": "Una versión anterior de mi web personal.",
+			"tech": ["Astro", "Tailwind CSS"],
+			"github_url": "https://github.com/danielcgilibert/Website"
 		}
 	]
 }

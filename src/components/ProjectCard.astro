@@ -1,0 +1,36 @@
+---
+import ProjectInfo from './ProjectInfo.astro'
+import { cn } from '../utils/cn'
+
+interface Props {
+	id: string
+	name: string
+	image: string
+	description: string
+	tech: string[]
+	github_url: string
+	web_url?: string
+	featured?: boolean
+}
+
+const { id, image, featured = false, ...info } = Astro.props
+---
+
+<article
+	class={cn(
+		'flex flex-col overflow-hidden rounded-xl border-2 border-line-soft bg-surface transition-colors hover:border-[#333333]',
+		featured && 'sm:col-span-2'
+	)}
+>
+	<img
+		src={image}
+		alt={`Captura de ${info.name}`}
+		loading={featured ? 'eager' : 'lazy'}
+		class={cn('w-full object-cover', featured ? 'aspect-video' : 'aspect-[4/3]')}
+		transition:name={`project-${id}`}
+	/>
+	<div class='flex flex-1 flex-col gap-2 p-5'>
+		<h3 class={cn('font-semibold', featured ? 'text-2xl' : 'text-lg')}>{info.name}</h3>
+		<ProjectInfo {...info} />
+	</div>
+</article>

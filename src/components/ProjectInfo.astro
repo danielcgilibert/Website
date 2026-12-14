@@ -1,0 +1,35 @@
+---
+import { Code, ArrowUpRight } from 'lucide-preact'
+
+interface Props {
+	name: string
+	description: string
+	tech: string[]
+	github_url: string
+	web_url?: string
+}
+
+const { name, description, tech, github_url, web_url } = Astro.props
+
+const linkClass =
+	'inline-flex min-h-11 items-center gap-1.5 text-muted underline-offset-4 hover:text-white hover:underline'
+---
+
+<p class='max-w-prose leading-relaxed text-muted'>{description}</p>
+<ul class='mt-1 flex flex-wrap gap-2 text-sm' aria-label='Tecnologías'>
+	{tech.map((item) => (
+		<li class='rounded-md bg-line-soft px-2 py-0.5 text-muted'>{item}</li>
+	))}
+</ul>
+<div class='mt-auto flex gap-5 pt-1 text-sm font-semibold'>
+	{web_url && (
+		<a href={web_url} target='_blank' rel='noopener noreferrer' class={linkClass}>
+			<ArrowUpRight size={16} /> Ver web
+			<span class='sr-only'>de {name}</span>
+		</a>
+	)}
+	<a href={github_url} target='_blank' rel='noopener noreferrer' class={linkClass}>
+		<Code size={16} /> Ver código
+		<span class='sr-only'>de {name}</span>
+	</a>
+</div>

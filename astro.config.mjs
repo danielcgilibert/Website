@@ -2,7 +2,7 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 import preact from '@astrojs/preact';
 import astroMetaTags from 'astro-meta-tags';
 
-import vercel from "@astrojs/vercel/serverless";
+import vercel from "@astrojs/vercel";
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
