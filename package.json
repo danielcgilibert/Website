@@ -2,6 +2,10 @@
 	"name": "website",
 	"type": "module",
 	"version": "0.0.1",
+	"packageManager": "pnpm@12.28.0",
+	"engines": {
+		"node": ">=22.23.4"
+	},
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
